@@ -19,6 +19,7 @@
         --board1: #2b3468; --board2: #1d2450;
         --empty: rgba(255,255,255,.09);
         --btn: #22304f; --btn-ink: #fff;
+        --panel: #ffffff;
         --shadow: 0 14px 34px rgba(34,48,79,.20);
         --accent: #f23d8e; --dim: transparent;
       }
@@ -29,6 +30,7 @@
           --card: rgba(255,255,255,.10); --card-line: rgba(255,255,255,.14);
           --board1: #262e5e; --board2: #171e42;
           --btn: #f2f5ff; --btn-ink: #22304f;
+          --panel: #232a52;
           --shadow: 0 14px 34px rgba(0,0,0,.45);
           --dim: rgba(13,16,38,.62);
         }
@@ -56,31 +58,48 @@
       @media (prefers-color-scheme: dark) { #scene { opacity: .34; filter: brightness(.75); } }
       .wrap {
         position: relative; z-index: 1;
-        max-width: 540px; margin: 0 auto;
-        padding: 14px 14px 18px;
-        display: flex; flex-direction: column; align-items: stretch; gap: 12px;
+        /* 판 크기: 화면 폭을 최대한 쓰되, 세로로도 한 화면에 들어오게 제한 */
+        --board-size: min(100%, calc(100dvh - 288px - var(--bottom-padding, 0px)), 560px);
+        max-width: 568px; margin: 0 auto;
+        padding: 8px 4px 10px;
+        display: flex; flex-direction: column; align-items: stretch; gap: 8px;
       }
 
       /* ---------- header ---------- */
-      header { display: flex; align-items: center; gap: 10px; }
-      .logo { display: grid; grid-template-columns: 15px 15px; gap: 3px; flex: none; transform: rotate(-4deg); }
-      .logo i { width: 15px; height: 15px; border-radius: 4px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.45); }
+      header { display: flex; align-items: center; gap: 7px; }
+      .logo { display: grid; grid-template-columns: 11px 11px; gap: 2px; flex: none; transform: rotate(-4deg); }
+      .logo i { width: 11px; height: 11px; border-radius: 3px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.45); }
       .logo i:nth-child(1){ background:#ff5a5a; } .logo i:nth-child(2){ background:#ffd23e; }
       .logo i:nth-child(3){ background:#4ed964; } .logo i:nth-child(4){ background:#4da3ff; }
       h1 {
         font-family: "Jua", "Noto Sans KR", sans-serif; font-weight: 400;
-        font-size: 30px; line-height: 1; margin: 0; letter-spacing: .5px;
+        font-size: 23px; line-height: 1; margin: 0; letter-spacing: .5px; white-space: nowrap;
       }
       h1 .bang { color: #f23d8e; }
-      .head-btns { margin-left: auto; display: flex; gap: 8px; }
+      .head-btns { margin-left: auto; display: flex; gap: 5px; flex: none; }
       .icon-btn, .new-btn {
-        min-height: 44px; min-width: 44px; border: 1px solid var(--card-line);
-        background: var(--card); color: var(--ink); border-radius: 14px;
-        font: inherit; font-weight: 700; font-size: 14px; cursor: pointer;
+        min-height: 41px; min-width: 36px; border: 1px solid var(--card-line);
+        background: var(--card); color: var(--ink); border-radius: 12px;
+        font: inherit; font-weight: 700; font-size: 13.5px; cursor: pointer;
         display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-        padding: 0 14px; backdrop-filter: blur(6px);
+        padding: 0 9px; backdrop-filter: blur(6px); white-space: nowrap;
       }
-      .icon-btn { padding: 0; }
+      .icon-btn { padding: 0; position: relative; }
+      .help-btn { font-family: "Jua", sans-serif; font-size: 20px; color: var(--accent); }
+      #musicBtn { font-size: 19px; line-height: 1; }
+      #musicBtn[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+      #musicBtn.muted { opacity: .55; }
+      #musicBtn.muted::after {
+        content: ""; position: absolute; left: 7px; right: 7px; top: 50%; height: 2.5px;
+        border-radius: 2px; background: currentColor; transform: rotate(-38deg);
+      }
+      @media (max-width: 359px) {
+        .logo { display: none; }
+        h1 { font-size: 19px; }
+        .icon-btn, .new-btn { min-height: 37px; min-width: 32px; font-size: 12.5px; padding: 0 7px; border-radius: 10px; }
+        .icon-btn { padding: 0; }
+        .head-btns { gap: 4px; }
+      }
       .icon-btn svg { width: 21px; height: 21px; }
       .icon-btn .off-line { display: none; }
       .icon-btn.muted .waves { display: none; }
@@ -90,11 +109,11 @@
       button:focus-visible, .piece:focus-visible { outline: 3px solid #4da3ff; outline-offset: 2px; }
 
       /* ---------- score ---------- */
-      .scores { display: flex; gap: 10px; align-items: stretch; }
+      .scores { display: flex; gap: 8px; align-items: stretch; }
       .score-card {
         flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--card-line);
-        border-radius: 16px; padding: 8px 14px 9px; backdrop-filter: blur(6px);
-        display: flex; align-items: center; gap: 10px; min-height: 58px;
+        border-radius: 15px; padding: 5px 12px 6px; backdrop-filter: blur(6px);
+        display: flex; align-items: center; gap: 8px; min-height: 48px;
       }
       .score-card .label { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); white-space: nowrap; }
       .score-card .value {
@@ -116,7 +135,7 @@
       .level-bar {
         display: flex; align-items: center; gap: 8px;
         background: var(--card); border: 1px solid var(--card-line);
-        border-radius: 999px; padding: 7px 12px; backdrop-filter: blur(6px);
+        border-radius: 999px; padding: 5px 11px; backdrop-filter: blur(6px);
         font-size: 13.5px; font-weight: 700; white-space: nowrap;
       }
       .level-bar .lv-name { font-family: "Jua", sans-serif; font-size: 16px; color: var(--accent); flex: none; }
@@ -140,8 +159,7 @@
       .level-bar .lv-next { color: var(--ink-soft); font-size: 12px; flex: none; }
 
       /* ---------- board ---------- */
-      .board-wrap { position: relative; align-self: center; width: min(100%, calc(100dvh - 400px), 500px); min-width: 280px; }
-      @media (max-height: 640px) { .board-wrap { width: min(100%, calc(100dvh - 370px), 500px); } }
+      .board-wrap { position: relative; align-self: center; width: var(--board-size); }
       .board-wrap.shake-1 { animation: shake-1 .32s ease; }
       .board-wrap.shake-2 { animation: shake-2 .45s ease; }
       .board-wrap.shake-3 { animation: shake-3 .58s ease; }
@@ -178,9 +196,9 @@
       #board {
         position: relative; width: 100%; aspect-ratio: 1;
         display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
-        gap: 4px; padding: 11px;
+        gap: 3px; padding: 8px;
         background: linear-gradient(160deg, var(--board1), var(--board2));
-        border-radius: 22px; box-shadow: var(--shadow), inset 0 2px 0 rgba(255,255,255,.14);
+        border-radius: 20px; box-shadow: var(--shadow), inset 0 2px 0 rgba(255,255,255,.14);
         touch-action: none; user-select: none; -webkit-user-select: none;
       }
       .cell { border-radius: 7px; background: var(--empty); box-shadow: inset 0 2px 5px rgba(0,0,0,.28); position: relative; }
@@ -325,11 +343,14 @@
       @keyframes revive-pulse { 50% { transform: scale(1.035); } }
 
       /* ---------- tray ---------- */
-      .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .tray {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+        width: var(--board-size); align-self: center;
+      }
       .slot {
-        min-height: 118px; border-radius: 18px; background: var(--card);
+        min-height: 84px; border-radius: 16px; background: var(--card);
         border: 1.5px dashed var(--card-line); backdrop-filter: blur(6px);
-        display: flex; align-items: center; justify-content: center; padding: 10px 6px;
+        display: flex; align-items: center; justify-content: center; padding: 6px 4px;
       }
       .slot.empty { border-style: solid; opacity: .45; }
       .piece {
@@ -353,12 +374,56 @@
       .dragging.invalid { filter: drop-shadow(0 16px 18px rgba(0,0,0,.35)) saturate(.55); }
       .dragging.returning { transition: transform .18s ease, opacity .18s ease; }
 
-      .hint {
-        margin: 0; text-align: center; color: var(--ink-soft); font-size: 14px; font-weight: 500; line-height: 1.55;
-        background: var(--card); border: 1px solid var(--card-line); border-radius: 16px;
-        padding: 8px 12px; backdrop-filter: blur(6px);
+      /* ---------- 설명 / 종료 팝업 ---------- */
+      .overlay {
+        position: fixed; inset: 0; z-index: 60; display: flex;
+        align-items: center; justify-content: center; padding: 18px;
+        background: rgba(18,22,48,.55); backdrop-filter: blur(3px);
       }
-      .hint b { color: var(--ink); }
+      .overlay[hidden] { display: none; }
+      .overlay .panel {
+        background: var(--panel); color: var(--ink); border: 1px solid var(--card-line);
+        border-radius: 22px; padding: 22px 22px 18px; box-shadow: var(--shadow);
+        width: 100%; max-width: 420px; max-height: calc(100dvh - 36px); overflow-y: auto;
+        animation: panel-in .32s cubic-bezier(.2,1.5,.4,1);
+      }
+      .overlay h2 {
+        font-family: "Jua", sans-serif; font-weight: 400; font-size: 28px;
+        margin: 0 0 12px; text-align: center;
+      }
+      .overlay h2 .bang { color: #f23d8e; }
+      .help-list { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
+      .help-list li {
+        display: flex; gap: 10px; align-items: flex-start;
+        font-size: 15px; line-height: 1.5; color: var(--ink-soft); font-weight: 500;
+      }
+      .help-list li::before {
+        content: ""; flex: none; width: 11px; height: 11px; border-radius: 3px; margin-top: 6px;
+        box-shadow: inset 0 -2px 0 rgba(0,0,0,.18), inset 0 2px 0 rgba(255,255,255,.45);
+      }
+      .help-list li:nth-child(1)::before { background: #ff5a5a; }
+      .help-list li:nth-child(2)::before { background: #ffd23e; }
+      .help-list li:nth-child(3)::before { background: #4ed964; }
+      .help-list li:nth-child(4)::before { background: #4da3ff; }
+      .help-list li:nth-child(5)::before { background: #ff6fb5; }
+      .help-list b { color: var(--ink); }
+      .overlay .exit-text {
+        margin: 0 0 18px; text-align: center; color: var(--ink-soft);
+        font-size: 15.5px; line-height: 1.6; font-weight: 500;
+      }
+      .overlay .exit-text b { color: var(--ink); }
+      .panel-btn {
+        min-height: 52px; width: 100%; border: 0; border-radius: 16px; cursor: pointer;
+        background: linear-gradient(135deg, #4ed964, #0aa896); color: #fff;
+        font-family: "Jua", sans-serif; font-size: 21px; letter-spacing: .5px;
+        box-shadow: 0 10px 22px rgba(10,168,150,.35), inset 0 -4px 0 rgba(0,0,0,.18);
+      }
+      .panel-btn + .panel-btn { margin-top: 10px; }
+      .panel-btn.ghost {
+        background: none; color: var(--ink-soft); box-shadow: none;
+        border: 1.5px solid var(--card-line); font-family: inherit;
+        font-weight: 700; font-size: 15px; min-height: 46px;
+      }
       footer { text-align: center; color: var(--ink-soft); font-size: 12px; opacity: .8; }
       .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
@@ -466,7 +531,9 @@
         <div class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         <h1>블럭<span class="bang">팡팡</span></h1>
         <div class="head-btns">
-          <button type="button" class="icon-btn" id="soundBtn" aria-label="소리 끄기" aria-pressed="true">
+          <button type="button" class="icon-btn help-btn" id="helpBtn" aria-label="게임 설명 열기" aria-haspopup="dialog" title="게임 설명">?</button>
+          <button type="button" class="icon-btn muted" id="musicBtn" aria-label="배경음악 켜기" aria-pressed="false" title="배경음악">♪</button>
+          <button type="button" class="icon-btn" id="soundBtn" aria-label="효과음 끄기" aria-pressed="true" title="효과음">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M11 5 6.5 9H3v6h3.5L11 19z" fill="currentColor" stroke="none"></path>
               <path class="waves" d="M15 9.5a4 4 0 0 1 0 5M17.8 7a7.6 7.6 0 0 1 0 10"></path>
@@ -474,6 +541,7 @@
             </svg>
           </button>
           <button type="button" class="new-btn" id="newBtn">새 게임</button>
+          <button type="button" class="new-btn" id="closeBtn">닫기</button>
         </div>
       </header>
 
@@ -520,8 +588,30 @@
 
       <section class="tray" id="tray" aria-label="놓을 블록 조각"></section>
 
-      <p class="hint">조각을 <b>끌어다</b> 놓으세요. 블록 <b>1칸에 1점</b>씩, 한 줄 채우면 <b>팡!</b> 터지고 판을 다 비우면 <b>보너스 +50점</b>이 와요!<br /><b>100점</b>마다 단계가 오르고 큰 조각이 조금씩 자주 나와요. 막히면 <b>♥ 살려주기</b>가 한 판에 3번 있어요.</p>
       <footer>© 2026 정홍석. 모든 권리 보유.</footer>
+
+      <div class="overlay" id="helpOverlay" hidden>
+        <div class="panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+          <h2 id="helpTitle">게임 <span class="bang">설명</span></h2>
+          <ul class="help-list">
+            <li><span>아래 조각을 <b>끌어다</b> 판에 놓으세요. 조각을 눌러 고른 뒤 판을 눌러 놓을 수도 있어요.</span></li>
+            <li><span>블록 <b>1칸에 1점</b>씩 올라요. 가로·세로 한 줄을 채우면 <b>팡!</b> 터져요.</span></li>
+            <li><span>판을 다 비우면 <b>보너스 +50점</b>이 와요. 여러 줄을 한 번에, 콤보로 이어 터뜨리면 점수가 더 붙어요.</span></li>
+            <li><span><b>100점</b>마다 단계가 오르고 배경 그림이 바뀌어요. 단계가 오를수록 큰 조각이 조금씩 자주 나와요.</span></li>
+            <li><span>놓을 자리가 없어 막히면 <b>♥ 살려주기</b>가 한 판에 3번 있어요. 가운데 블록을 비워줘요.</span></li>
+          </ul>
+          <button type="button" class="panel-btn" id="helpCloseBtn">닫기</button>
+        </div>
+      </div>
+
+      <div class="overlay" id="exitOverlay" hidden>
+        <div class="panel" role="dialog" aria-modal="true" aria-labelledby="exitTitle">
+          <h2 id="exitTitle">게임을 <span class="bang">종료</span>할게요</h2>
+          <p class="exit-text">브라우저가 창을 자동으로 닫지 못했어요.<br />게임을 닫으려면 <b>이 창(탭)을 닫아주세요.</b></p>
+          <button type="button" class="panel-btn" id="exitStayBtn">계속 하기</button>
+          <button type="button" class="panel-btn ghost" id="exitRetryBtn">닫기 다시 시도</button>
+        </div>
+      </div>
       <p class="sr-only" id="live" aria-live="polite"></p>
     </main>
 
@@ -929,9 +1019,13 @@
           }
           return el;
         }
+        /* 대기 조각은 작게 보여 판에 공간을 주고, 끌기 시작하면 판 칸 크기로 커진다 */
         function trayCellPx(shape) {
-          var slotW = Math.min(150, (Math.min(window.innerWidth, 540) - 28 - 20) / 3);
-          return Math.max(15, Math.min(27, Math.floor((slotW - 24) / Math.max(shape.w, 3))));
+          var trayW = trayEl.clientWidth || Math.min(window.innerWidth, 568);
+          var slotW = (trayW - 16) / 3;
+          var byWidth = Math.floor((slotW - 22) / Math.max(shape.w, 3));
+          var byHeight = Math.floor((66 - (shape.h - 1) * 3) / shape.h);
+          return Math.max(10, Math.min(20, byWidth, byHeight));
         }
         function renderTray(incoming) {
           trayEl.innerHTML = "";
@@ -1183,7 +1277,7 @@
             { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + (dy + 74) + "px)) rotate(" + spin + "deg) scale(.55)", opacity: 0 }
           ], { duration: dur, easing: "cubic-bezier(.16,.84,.44,1)" }).onfinish = function () { releaseParticle(dot); };
         }
-        var BOARD_PAD = 11, BOARD_GAP = 4;
+        var BOARD_PAD = 8, BOARD_GAP = 3;
         function cellCenter(r, c) {
           var pitch = (boardEl.clientWidth - BOARD_PAD * 2 + BOARD_GAP) / N;
           return {
@@ -1350,7 +1444,7 @@
           (canRevive ? reviveBtn : againBtn).focus({ preventScroll: true });
         }
         /* 살려주기: 가운데 영역을 펑 비워서 남은 조각이 모두 들어갈 자리를 만든다.
-           점수·단계는 그대로, 한 판에 3번까지. 광고는 없다. */
+           점수·단계는 그대로, 한 판에 3번까지. */
         function revive() {
           if (!over || revivesLeft <= 0) return;
           revivesLeft--;
@@ -1556,9 +1650,265 @@
         soundBtn.addEventListener("click", function () {
           soundOn = !soundOn;
           soundBtn.classList.toggle("muted", !soundOn);
-          soundBtn.setAttribute("aria-label", soundOn ? "소리 끄기" : "소리 켜기");
+          soundBtn.setAttribute("aria-label", soundOn ? "효과음 끄기" : "효과음 켜기");
           soundBtn.setAttribute("aria-pressed", String(soundOn));
           if (soundOn) sfx.pick();
+        });
+
+        /* ---------- 배경음악: 외부 파일 없이 WebAudio로 합성하는 8마디 팝 루프 ----------
+           코드 진행(C–G–Am–F–C–G–F–G) 위에 멜로디·베이스·패드·아르페지오·리듬을 겹치고,
+           루프마다 아르페지오 패턴과 마지막 마디 멜로디가 바뀌어 반복이 덜 느껴진다.
+           효과음과 별도로 켜고 끄며 처음에는 꺼져 있다. 볼륨은 효과음보다 작게.
+           조금씩 미리 예약하는 방식이라 입력·반응속도를 막지 않는다.
+           단계 테마가 바뀌면 다음 마디부터 키·음색이 살짝 달라지고 음악은 끊기지 않는다. */
+        var musicBtn = document.getElementById("musicBtn");
+        var musicOn = false, musicTimer = null, musicGain = null, musicFilter = null;
+        var musicStep = 0, musicNextTime = 0, musicStyle = null;
+        var MUSIC_STEP_DUR = 60 / 120 / 2; /* 120bpm 8분음표, 8마디 = 64스텝 약 16초 */
+        /* 마디별 코드: root는 베이스 음, tones는 패드·아르페지오에 쓰는 코드 톤 (MIDI 번호) */
+        var MUSIC_CHORDS = [
+          { root: 48, tones: [60, 64, 67, 71] }, /* C */
+          { root: 43, tones: [55, 59, 62, 66] }, /* G */
+          { root: 45, tones: [57, 60, 64, 67] }, /* Am */
+          { root: 41, tones: [53, 57, 60, 64] }, /* F */
+          { root: 48, tones: [60, 64, 67, 71] }, /* C */
+          { root: 43, tones: [55, 59, 62, 66] }, /* G */
+          { root: 41, tones: [53, 57, 60, 64] }, /* F */
+          { root: 43, tones: [55, 59, 62, 66] }  /* G */
+        ];
+        /* 8마디 멜로디: [MIDI 번호, 길이(스텝)], 0은 쉼표/지속. 마디마다 프레이즈가 다르다 */
+        var MUSIC_MELODY = [
+          [76, 1], [79, 1], [81, 1], [79, 1], [76, 2], 0, [74, 1], [76, 1],
+          [74, 2], 0, [71, 1], [74, 1], [79, 2], 0, [78, 1], [79, 1],
+          [81, 2], 0, [79, 1], [76, 1], [74, 1], [76, 1], [72, 2], 0,
+          [74, 1], [76, 1], [77, 2], 0, [76, 1], [74, 1], [72, 1], [74, 1],
+          [79, 1], [81, 1], [84, 2], 0, [81, 1], [79, 1], [76, 1], [79, 1],
+          [81, 1], [79, 1], [78, 1], [79, 1], [74, 2], 0, [71, 1], [74, 1],
+          [77, 2], 0, [81, 1], [79, 1], [77, 1], [76, 1], [74, 1], [72, 1],
+          [74, 1], [71, 1], [74, 1], [79, 1], [78, 1], [74, 1], [71, 1], 0
+        ];
+        /* 짝수 루프의 마지막 마디: 더 높이 올라가는 변주 엔딩 */
+        var MUSIC_ENDING_B = [[79, 1], [81, 1], [84, 1], [81, 1], [79, 2], 0, [78, 1], [74, 1]];
+        /* 아르페지오 패턴(코드 톤 인덱스): 루프마다 번갈아 써서 반주가 달라진다 */
+        var MUSIC_ARP_A = [0, 2, 1, 3, 2, 3, 1, 2];
+        var MUSIC_ARP_B = [3, 1, 2, 0, 3, 2, 1, 0];
+        /* 단계 테마 8종별 키 이동(반음)·음색·레이어 세기. 테마 순서와 같다 */
+        var MUSIC_STYLES = [
+          { shift: 0,  wave: "triangle", arpWave: "triangle", cutoff: 5600, arp: 1,    pad: 0.85, hat: 1,    sparkle: 0.012 }, /* 꽃밭 */
+          { shift: 2,  wave: "sine",     arpWave: "sine",     cutoff: 4300, arp: 1.15, pad: 1.15, hat: 0.65, sparkle: 0.008 }, /* 바다 */
+          { shift: 3,  wave: "triangle", arpWave: "triangle", cutoff: 6800, arp: 1.2,  pad: 0.65, hat: 1.2,  sparkle: 0.018 }, /* 사탕 나라 */
+          { shift: -2, wave: "sine",     arpWave: "sine",     cutoff: 3300, arp: 0.7,  pad: 1.4,  hat: 0.4,  sparkle: 0.006 }, /* 우주 */
+          { shift: 1,  wave: "triangle", arpWave: "triangle", cutoff: 6200, arp: 1.1,  pad: 0.9,  hat: 1.1,  sparkle: 0.016 }, /* 무지개 */
+          { shift: -2, wave: "sine",     arpWave: "triangle", cutoff: 4000, arp: 0.85, pad: 1.2,  hat: 0.55, sparkle: 0.008 }, /* 숲속 */
+          { shift: -1, wave: "sine",     arpWave: "sine",     cutoff: 4600, arp: 0.9,  pad: 1.25, hat: 0.6,  sparkle: 0.01 },  /* 노을 하늘 */
+          { shift: 2,  wave: "triangle", arpWave: "triangle", cutoff: 7000, arp: 1.25, pad: 0.75, hat: 1.15, sparkle: 0.02 }   /* 보석 동굴 */
+        ];
+        function midiHz(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+        function musicStyleForTheme() {
+          var idx = parseInt(document.body.dataset.theme, 10);
+          if (isNaN(idx) || idx < 0) idx = 0;
+          return MUSIC_STYLES[idx % MUSIC_STYLES.length];
+        }
+        function musicNote(midi, at, dur, type, gain, attack, detune) {
+          var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(midiHz(midi), at);
+          if (detune) osc.detune.setValueAtTime(detune, at);
+          var atk = Math.min(attack || 0.015, dur * 0.6);
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.exponentialRampToValueAtTime(gain, at + atk);
+          /* 패드는 길게 유지하고, 짧은 음은 살짝 눌러 울린 뒤 잦아들게 */
+          g.gain.linearRampToValueAtTime(gain * ((attack || 0) > 0.1 ? 1 : 0.72), at + dur * 0.55);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+          osc.connect(g); g.connect(musicGain);
+          osc.start(at); osc.stop(at + dur + 0.02);
+        }
+        function musicNoise(at, dur, gain, freq, type, q) {
+          if (!noiseBuffer) {
+            noiseBuffer = audioCtx.createBuffer(1, audioCtx.sampleRate * 0.5, audioCtx.sampleRate);
+            var data = noiseBuffer.getChannelData(0);
+            for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+          }
+          var src = audioCtx.createBufferSource(); src.buffer = noiseBuffer;
+          var filter = audioCtx.createBiquadFilter(); filter.type = type; filter.Q.value = q;
+          filter.frequency.setValueAtTime(freq, at);
+          var g = audioCtx.createGain();
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.exponentialRampToValueAtTime(gain, at + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+          src.connect(filter); filter.connect(g); g.connect(musicGain);
+          src.start(at, Math.random() * 0.3); src.stop(at + dur + 0.02);
+        }
+        function musicKick(at) {
+          var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(128, at);
+          osc.frequency.exponentialRampToValueAtTime(54, at + 0.11);
+          g.gain.setValueAtTime(0.0001, at);
+          g.gain.exponentialRampToValueAtTime(0.048, at + 0.004);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + 0.13);
+          osc.connect(g); g.connect(musicGain);
+          osc.start(at); osc.stop(at + 0.15);
+        }
+        function musicBass(midi, at, dur, gain) {
+          musicNote(midi, at, dur, "sine", gain, 0.012);
+          /* 한 옥타브 위 배음을 얹어 휴대폰 스피커에서도 베이스가 들리게 */
+          musicNote(midi + 12, at, dur * 0.8, "triangle", gain * 0.32, 0.012);
+        }
+        /* 긴 멜로디 음 아래에 코드 톤 화음을 얹는다 (후반부·변주 루프에서만) */
+        function musicHarmony(midi, chord, at, dur, shift) {
+          var best = 0;
+          for (var i = 0; i < chord.tones.length; i++) {
+            for (var j = 0; j < 2; j++) {
+              var cand = chord.tones[i] + j * 12;
+              if (cand < midi - 2 && cand > best) best = cand;
+            }
+          }
+          if (best) musicNote(best + shift, at, dur, "sine", 0.015, 0.03);
+        }
+        function musicScheduleStep(step, at) {
+          var loop = Math.floor(step / 64), pos = step % 64;
+          var bar = Math.floor(pos / 8), beat = pos % 8;
+          /* 마디가 바뀔 때만 테마 음색·키를 반영해 음악이 끊기지 않게 */
+          if (beat === 0) {
+            musicStyle = musicStyleForTheme();
+            if (musicFilter) musicFilter.frequency.setTargetAtTime(musicStyle.cutoff, at, 0.35);
+          }
+          var style = musicStyle || MUSIC_STYLES[0], shift = style.shift;
+          var chord = MUSIC_CHORDS[bar];
+          /* 패드: 마디 내내 코드 톤 3개를 은은하게 깐다 */
+          if (beat === 0) {
+            for (var i = 0; i < 3; i++) {
+              musicNote(chord.tones[i] + shift, at, MUSIC_STEP_DUR * 8.4, "sine",
+                0.01 * style.pad, 0.45, i % 2 ? 5 : -5);
+            }
+          }
+          /* 베이스: 루트–5도–옥타브로 통통 튀는 팝 패턴 */
+          if (beat === 0) musicBass(chord.root + shift, at, MUSIC_STEP_DUR * 2.8, 0.055);
+          else if (beat === 3) musicBass(chord.root + 7 + shift, at, MUSIC_STEP_DUR * 0.9, 0.034);
+          else if (beat === 4) musicBass(chord.root + 12 + shift, at, MUSIC_STEP_DUR * 1.8, 0.043);
+          else if (beat === 6) musicBass(chord.root + 7 + shift, at, MUSIC_STEP_DUR * 0.9, 0.036);
+          /* 아르페지오 반주: 루프마다 패턴이 바뀐다 */
+          var arpIdx = (loop % 2 ? MUSIC_ARP_B : MUSIC_ARP_A)[beat];
+          musicNote(chord.tones[arpIdx] + shift, at, MUSIC_STEP_DUR * 1.8,
+            style.arpWave, 0.015 * style.arp, 0.01);
+          if (loop % 2 && beat === 7) {
+            musicNote(chord.tones[3] + 12 + shift, at + MUSIC_STEP_DUR / 2,
+              MUSIC_STEP_DUR * 1.2, "sine", 0.009 * style.arp, 0.01);
+          }
+          /* 가벼운 리듬: 킥·클랩·하이햇 */
+          if (beat === 0 || beat === 4) musicKick(at);
+          if (beat === 2 || beat === 6) musicNoise(at, 0.09, 0.02 * style.hat, 1750, "bandpass", 0.8);
+          var openHat = beat === 7 && bar % 2 === 1;
+          musicNoise(at, openHat ? 0.13 : 0.04, (beat % 2 ? 0.013 : 0.007) * style.hat, 7200, "highpass", 0.7);
+          if (loop % 2 && (beat === 3 || beat === 7)) {
+            musicNoise(at + MUSIC_STEP_DUR / 2, 0.035, 0.006 * style.hat, 8200, "highpass", 0.7);
+          }
+          /* 멜로디 + 반짝이는 옥타브 배음, 긴 음에는 화음 */
+          var ev = (bar === 7 && loop % 2) ? MUSIC_ENDING_B[beat] : MUSIC_MELODY[pos];
+          if (ev) {
+            var dur = MUSIC_STEP_DUR * ev[1] * 0.96;
+            musicNote(ev[0] + shift, at, dur, style.wave, 0.045, 0.014);
+            musicNote(ev[0] + 12 + shift, at, dur * 0.8, "sine", style.sparkle, 0.01);
+            if (ev[1] >= 2 && (bar >= 4 || loop % 2)) {
+              musicHarmony(ev[0], chord, at, dur, shift);
+            }
+          }
+        }
+        function musicSchedule() {
+          if (!musicOn || !audioCtx) return;
+          /* 탭이 가려져 예약이 밀렸으면 지난 음을 몰아 내지 않고 지금부터 이어간다 */
+          if (musicNextTime < audioCtx.currentTime - 0.12) {
+            musicNextTime = audioCtx.currentTime + 0.05;
+          }
+          var guard = 0;
+          while (musicNextTime < audioCtx.currentTime + 0.38 && guard < 16) {
+            musicScheduleStep(musicStep, musicNextTime);
+            musicStep++;
+            musicNextTime += MUSIC_STEP_DUR;
+            guard++;
+          }
+        }
+        function setMusic(on) {
+          musicOn = on;
+          musicBtn.classList.toggle("muted", !on);
+          musicBtn.setAttribute("aria-pressed", String(on));
+          musicBtn.setAttribute("aria-label", on ? "배경음악 끄기" : "배경음악 켜기");
+          if (on) {
+            try {
+              ensureAudio();
+              musicStyle = musicStyleForTheme();
+              if (!musicGain) {
+                musicGain = audioCtx.createGain();
+                musicFilter = audioCtx.createBiquadFilter();
+                musicFilter.type = "lowpass"; musicFilter.Q.value = 0.4;
+                musicGain.connect(musicFilter);
+                musicFilter.connect(masterGain || audioCtx.destination);
+              }
+              musicFilter.frequency.cancelScheduledValues(audioCtx.currentTime);
+              musicFilter.frequency.setTargetAtTime(musicStyle.cutoff, audioCtx.currentTime, 0.1);
+              musicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+              musicGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+              musicGain.gain.exponentialRampToValueAtTime(0.72, audioCtx.currentTime + 0.3);
+              musicStep = 0;
+              musicNextTime = audioCtx.currentTime + 0.07;
+              musicSchedule();
+              musicTimer = setInterval(musicSchedule, 120);
+            } catch (e) { /* 음악이 안 나와도 게임은 계속 */ }
+          } else {
+            if (musicTimer) { clearInterval(musicTimer); musicTimer = null; }
+            if (musicGain && audioCtx) {
+              /* 이미 예약된 음까지 바로 조용해지게 */
+              musicGain.gain.cancelScheduledValues(audioCtx.currentTime);
+              musicGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.03);
+            }
+          }
+        }
+        musicBtn.addEventListener("click", function () { setMusic(!musicOn); });
+
+        /* ---------- 게임 설명 팝업 ---------- */
+        var helpOverlay = document.getElementById("helpOverlay");
+        var helpBtn = document.getElementById("helpBtn");
+        var helpCloseBtn = document.getElementById("helpCloseBtn");
+        function openHelp() {
+          helpOverlay.hidden = false;
+          helpCloseBtn.focus({ preventScroll: true });
+        }
+        function closeHelp() {
+          helpOverlay.hidden = true;
+          helpBtn.focus({ preventScroll: true });
+        }
+        helpBtn.addEventListener("click", openHelp);
+        helpCloseBtn.addEventListener("click", closeHelp);
+        helpOverlay.addEventListener("click", function (e) {
+          if (e.target === helpOverlay) closeHelp();
+        });
+
+        /* ---------- 닫기: 창 닫기를 시도하고, 막히면 종료 안내 화면 ---------- */
+        var exitOverlay = document.getElementById("exitOverlay");
+        var closeBtn = document.getElementById("closeBtn");
+        var exitStayBtn = document.getElementById("exitStayBtn");
+        var exitRetryBtn = document.getElementById("exitRetryBtn");
+        function tryCloseGame() {
+          try { window.close(); } catch (e) { /* 아래 안내 화면으로 */ }
+          setTimeout(function () {
+            exitOverlay.hidden = false;
+            exitStayBtn.focus({ preventScroll: true });
+          }, 350);
+        }
+        closeBtn.addEventListener("click", tryCloseGame);
+        exitRetryBtn.addEventListener("click", tryCloseGame);
+        exitStayBtn.addEventListener("click", function () {
+          exitOverlay.hidden = true;
+          closeBtn.focus({ preventScroll: true });
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape") return;
+          if (!helpOverlay.hidden) closeHelp();
+          else if (!exitOverlay.hidden) {
+            exitOverlay.hidden = true;
+            closeBtn.focus({ preventScroll: true });
+          }
         });
         var newBtn = document.getElementById("newBtn"), armTimer = null;
         newBtn.addEventListener("click", function () {
