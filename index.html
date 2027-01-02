@@ -599,6 +599,7 @@
             <li><span>판을 다 비우면 <b>보너스 +50점</b>이 와요. 여러 줄을 한 번에, 콤보로 이어 터뜨리면 점수가 더 붙어요.</span></li>
             <li><span><b>100점</b>마다 단계가 오르고 배경 그림이 바뀌어요. 단계가 오를수록 큰 조각이 조금씩 자주 나와요.</span></li>
             <li><span>놓을 자리가 없어 막히면 <b>♥ 살려주기</b>가 한 판에 3번 있어요. 가운데 블록을 비워줘요.</span></li>
+            <li><span><b>최고 점수</b>는 이 폰 브라우저에 저장돼요. 게임을 닫았다 다시 열어도 그대로 남아요.</span></li>
           </ul>
           <button type="button" class="panel-btn" id="helpCloseBtn">닫기</button>
         </div>
@@ -786,7 +787,16 @@
 
         /* ---------- state ---------- */
         var MAX_REVIVES = 3;
-        var grid, tray, score, best = 0, prevBest = 0, streak, over, selected = -1;
+        /* 최고 점수는 이 기기 브라우저에만 저장한다. 닫았다 다시 열어도 남고,
+           다른 폰의 기록과는 섞이지 않는다. 저장이 막힌 환경에서는 조용히 넘어간다. */
+        var BEST_KEY = "block-pangpang-best-v1";
+        function loadBest() {
+          try {
+            var v = parseInt(window.localStorage.getItem(BEST_KEY), 10);
+            return isFinite(v) && v > 0 ? v : 0;
+          } catch (e) { return 0; }
+        }
+        var grid, tray, score, best = loadBest(), prevBest = best, savedBest = best, streak, over, selected = -1;
         var revivesLeft = MAX_REVIVES;
         function updateReviveUI() {
           reviveHearts.setAttribute("aria-label", "살려주기 " + revivesLeft + "번 남음");
@@ -1110,6 +1120,10 @@
         }
         function renderScore() {
           if (score > best) best = score;
+          if (best > savedBest) {
+            savedBest = best;
+            try { window.localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
+          }
           scoreVal.textContent = score.toLocaleString("ko-KR");
           bestVal.textContent = best.toLocaleString("ko-KR");
           if (streak >= 2) {
